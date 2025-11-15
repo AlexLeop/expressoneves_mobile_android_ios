@@ -1,0 +1,26 @@
+diff --git a/node_modules/react-native/ReactCommon/react/renderer/core/graphicsConversions.h b/node_modules/react-native/ReactCommon/react/renderer/core/graphicsConversions.h
+index bb59351..2e69014 100644
+--- a/node_modules/react-native/ReactCommon/react/renderer/core/graphicsConversions.h
++++ b/node_modules/react-native/ReactCommon/react/renderer/core/graphicsConversions.h
+@@ -8,6 +8,7 @@
+ #pragma once
+ 
+ #include <array>
++#include <string>
+ #include <unordered_map>
+ 
+ #include <glog/logging.h>
+@@ -76,8 +77,11 @@ inline folly::dynamic toDynamic(const YGValue& dimension) {
+       return "stretch";
+     case YGUnitPoint:
+       return dimension.value;
+-    case YGUnitPercent:
+-      return std::format("{}%", dimension.value);
++    case YGUnitPercent: {
++      std::array<char, 64> buffer{};
++      std::snprintf(buffer.data(), buffer.size(), "%.6g%%", dimension.value);
++      return std::string(buffer.data());
++    }
+   }
+ 
+   return nullptr;
